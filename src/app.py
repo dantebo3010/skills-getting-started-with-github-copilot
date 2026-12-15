@@ -38,7 +38,13 @@ activities = {
         "schedule": "Mondays, Wednesdays, Fridays, 2:00 PM - 3:00 PM",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
-    }
+    },
+    "Soccer Team": {"description": "Soccer Team activity", "schedule": "Weekly", "max_participants": 20, "participants": []},
+    "Basketball Team": {"description": "Basketball Team activity", "schedule": "Weekly", "max_participants": 20, "participants": []},
+    "Coding Club": {"description": "Coding Club activity", "schedule": "Weekly", "max_participants": 20, "participants": []},
+    "Dance Club": {"description": "Dance Club activity", "schedule": "Weekly", "max_participants": 20, "participants": []},
+    "Photography Club": {"description": "Photography Club activity", "schedule": "Weekly", "max_participants": 20, "participants": []},
+    "Debate Team": {"description": "Debate Team activity", "schedule": "Weekly", "max_participants": 20, "participants": []},
 }
 
 
@@ -61,6 +67,10 @@ def signup_for_activity(activity_name: str, email: str):
 
     # Get the specific activity
     activity = activities[activity_name]
+
+    # Validate student is not already signed up
+    if email in activity["participants"]:
+        raise HTTPException(status_code=400, detail="Student is already signed up for this activity")
 
     # Add student
     activity["participants"].append(email)
